@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Profile | Student Authentication{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="profile-card text-center">
+      <div class="avatar-wrap mb-3">
+        {% if profile_user.profile_image %}
+          <img src="{{ profile_user.profile_image.url }}" alt="Profile image" class="avatar-img">
+        {% else %}
+          <div class="avatar-fallback">{{ profile_user.first_name|default:profile_user.email|slice:":1"|upper }}</div>
+        {% endif %}
+      </div>
+      <h3 class="mb-1">{{ profile_user.full_name }}</h3>
+      <p class="text-muted mb-2">{{ profile_user.email }}</p>
+      <span class="badge text-bg-success">Verified: {{ profile_user.is_verified|yesno:"Yes,No" }}</span>
+      <div class="d-grid gap-2 mt-4">
+        <a class="btn btn-primary" href="{% url 'accounts:profile_update' %}">Edit Profile</a>
+        <a class="btn btn-outline-secondary" href="{% url 'accounts:password_change' %}">Change Password</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="content-card">
+      <h4 class="fw-bold mb-4">Profile Details</h4>
+      <div class="row g-3">
+        <div class="col-md-6"><strong>Mobile:</strong> {{ profile_user.mobile_number|default:"-" }}</div>
+        <div class="col-md-6"><strong>Date of Birth:</strong> {{ profile_user.date_of_birth|default:"-" }}</div>
+        <div class="col-md-6"><strong>Gender:</strong> {{ profile_user.gender|default:"-" }}</div>
+        <div class="col-md-6"><strong>Country:</strong> {{ profile_user.country|default:"-" }}</div>
+        <div class="col-12"><strong>Address:</strong> {{ profile_user.address|default:"-" }}</div>
+        <div class="col-12"><strong>Bio:</strong><p class="mt-1 mb-0">{{ profile_user.bio|default:"-" }}</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

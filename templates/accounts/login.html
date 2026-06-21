@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Login | Student Authentication{% endblock %}
+{% block content %}
+<div class="auth-shell auth-shell-split auth-shell-reverse">
+  <section class="auth-visual auth-visual-login">
+    <div class="auth-visual-inner">
+      <span class="badge auth-badge">Welcome back</span>
+      <h1 class="auth-visual-title">Sign in and continue where you left off.</h1>
+      <p class="auth-visual-text">
+        A clean email-first login experience with strong styling and smooth classroom-friendly flow.
+      </p>
+      <div class="auth-points">
+        <div><i class="bi bi-lock-fill"></i> Secure password authentication</div>
+        <div><i class="bi bi-envelope-fill"></i> Login using email instead of username</div>
+        <div><i class="bi bi-speedometer2"></i> Fast access to your profile and updates</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="auth-card auth-card-accent">
+    <div class="auth-card-header mb-4">
+      <span class="auth-kicker"><i class="bi bi-box-arrow-in-right"></i> Sign in</span>
+      <h2 class="fw-bold mb-2">Welcome back</h2>
+      <p class="text-muted mb-0">Login with your email and password.</p>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors|striptags }}</div>{% endif %}
+        </div>
+      {% endfor %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors|striptags }}</div>
+      {% endif %}
+
+      <button class="btn btn-primary w-100 auth-action" type="submit">
+        <i class="bi bi-shield-lock me-2"></i>Login
+      </button>
+    </form>
+
+    <div class="auth-footer-links mt-3">
+      <p class="small text-muted mb-2 text-center">
+        New here? <a href="{% url 'accounts:register' %}">Create an account</a>.
+      </p>
+      <p class="small text-muted mb-0 text-center">
+        Forgot password? <a href="{% url 'accounts:password_reset' %}">Reset it here</a>.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

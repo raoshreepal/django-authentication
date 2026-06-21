@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Update Profile | Student Authentication{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-card auth-card-wide">
+    <h2 class="fw-bold mb-2">Update profile</h2>
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      <div class="row g-3">
+        {% for field in form %}
+          <div class="{% if field.name == 'bio' or field.name == 'address' %}col-12{% else %}col-md-6{% endif %}">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors|striptags }}</div>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger mt-3">{{ form.non_field_errors|striptags }}</div>
+      {% endif %}
+      <div class="d-flex gap-2 mt-4">
+        <button class="btn btn-primary" type="submit">Save Changes</button>
+        <a class="btn btn-outline-secondary" href="{% url 'accounts:profile' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
